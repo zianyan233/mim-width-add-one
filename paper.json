@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "An explicit polynomial graph operation adds exactly one to ordinary mim-width, with a separate exact increment for linear mim-width. This answers ICALP 2026 article 83 §5's additive question and gives recognition hardness for every fixed threshold c≥2. A separate quartet construction gives a fixed gap c versus 2c.",
   "verification": "17 Lean 4.33.1 theorem modules and 142 standard-only probes verify the graph operators, decomposition projection and fixed-threshold reduction core. Two exact test suites and independent clean replay passed. External hardness and ETH transfers are given in the paper.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25136458"
 }

@@ -1,5 +1,7 @@
 # Adding One to Mim-Width
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136458.svg)](https://doi.org/10.5281/zenodo.25136458)
+
 **Yuanhongde Wang** · December 2026 · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean statements](lean/Audit.lean) · [Exact tests](verification/)
 
 For any nonempty finite simple graph $G$, replace each vertex by seven independent copies, preserving all joins between adjacent clouds. Give each copy its own private neighbor and make all private neighbors into a clique. The resulting graph has **mim-width exactly one more than $G$**. A different transform using three disjoint copies in place of the seven-vertex clouds does the same for **linear** mim-width. Both maps take the null graph to $K_2$.
