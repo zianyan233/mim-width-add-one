@@ -1,0 +1,41 @@
+{
+  "status": "SOLVED",
+  "target": "The additive-one operation for ordinary mim-width and the fixed-threshold recognition question of Dupré la Tour, Lafond and Ndiaye, ICALP 2026 article 83, section 5, p. 83:17.",
+  "source": "https://doi.org/10.4230/LIPIcs.ICALP.2026.83",
+  "headline": "An exact additive-one operation for mim-width, a distinct one for linear mim-width, and a quartet gap for every fixed threshold c ≥ 2.",
+  "theorems": [
+    "For every finite simple G, mimw(O(G)) = mimw(G) + 1; O has 14n vertices for n > 0 and sends the null graph to K2.",
+    "For every finite simple G, lmimw(L(G)) = lmimw(G) + 1; L has 6n vertices for n > 0 and sends the null graph to K2.",
+    "For every fixed integer c ≥ 2, each recognition problem is NP-complete and admits no 2^o(n) algorithm under ETH, using the external threshold-two hardness theorem.",
+    "For every fixed integer c ≥ 2, it is NP-hard to distinguish lmimw ≤ c from simw ≥ 2c by a concrete quartet construction, using the external Betweenness-to-UQC promise reduction."
+  ],
+  "exclusions": [
+    "No width-one recognition result.",
+    "No simultaneous increment by the same transform, exact multiplication, or arbitrarily large fixed-baseline gap is asserted."
+  ],
+  "lean_files": [
+    "lean/Construction.lean",
+    "lean/Paths.lean",
+    "lean/Majority.lean",
+    "lean/Projection.lean",
+    "lean/Concentration.lean",
+    "lean/Upper.lean",
+    "lean/Gap.lean",
+    "lean/Frame.lean",
+    "lean/GuardCut.lean",
+    "lean/Spare.lean",
+    "lean/LinearUp.lean",
+    "lean/LinearDown.lean",
+    "lean/OrdinaryUp.lean",
+    "lean/Seven.lean",
+    "lean/Graft.lean",
+    "lean/Identities.lean",
+    "lean/Threshold.lean",
+    "lean/Audit.lean"
+  ],
+  "verification": "Lean 4.33.1 checks both exact width identities, the output orders, iteration and the concrete quartet construction's upper and lower bounds in numerical width form. Exact independent Python tests cover graph and quartet instances. The published hardness inputs, layout-convention bridge and computational complexity consequences are paper arguments.",
+  "lean_version": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axiom_probes": 142,
+  "verify_cmd": "sha256sum -c SHA256SUMS && (cd lean && lake exe cache get && lake build MimThreshold) && bash verification/lean.sh && bash verification/python.sh"
+}

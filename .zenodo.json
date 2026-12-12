@@ -1,0 +1,14 @@
+{
+  "title": "Adding One to Mim-Width",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>An explicit polynomial graph operation adds exactly one to ordinary mim-width, with a separate exact increment for linear mim-width. This answers ICALP 2026 article 83 §5's additive question and gives recognition hardness for every fixed threshold c≥2. A separate quartet construction gives a fixed gap c versus 2c.</p><p>17 Lean 4.33.1 theorem modules and 142 standard-only probes verify the graph operators, decomposition projection and fixed-threshold reduction core. Two exact test suites and independent clean replay passed. External hardness and ETH transfers are given in the paper.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

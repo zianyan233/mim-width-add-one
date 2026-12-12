@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,unicode-math,lmodern}
+\usepackage[a4paper,top=24mm,bottom=23mm,left=27mm,right=27mm,headheight=13pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153F5A}
+\definecolor{teal}{HTML}{13645F}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Adding One to Mim-Width},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\head}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\mw}{\operatorname{mimw}}
+\newcommand{\lm}{\operatorname{lmimw}}
+\newcommand{\swid}{\operatorname{simw}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\shade}[1]{{\color{teal}\bfseries #1}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Adding one to mim-width}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{teal}%
+Structural graph theory\enspace /\enspace Research preprint\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small\bfseries GRAPH DECOMPOSITIONS \hfill 12 DECEMBER 2026}\par
+\vspace{5pt}
+{\color{ink}\fontsize{27}{30}\selectfont\bfseries Adding One to Mim-Width}\par
+{\large Yuanhongde Wang}\enspace
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}
+
+\lead{Abstract.} We give an operation on graphs that increases mim-width by exactly one. It replaces each vertex by seven independent twins, then gives every twin a private neighbor and makes all private neighbors adjacent. A majority projection of an arbitrary decomposition supplies the lower bound, including the new cuts created when the projected tree is made binary. A different operation gives the exact increment for linear mim-width. Recognition at each fixed threshold $c\ge2$ is consequently NP-complete for both parameters. A second construction gives a fixed-baseline gap: for every such $c$ it is NP-hard to distinguish linear mim-width at most $c$ from sim-width at least $2c$.
+
+\head{1}{The question and the results}
+Dupré la Tour, Lafond and Ndiaye \cite[\S5, p.~83:17]{dln} ask whether one can increase the mim-width of \emph{every} graph by one. They motivate this by the complexity of recognition at each fixed threshold above two. We answer the additive question and its motivating complexity question. The two transforms below do not require a width computation or an input decomposition.
+
+\lead{Theorem 1.} There are polynomial-time graph operations $O$ and $L$ such that, for every finite simple graph $G$,
+\[
+ \mw(O(G))=\mw(G)+1,\qquad \lm(L(G))=\lm(G)+1 .
+\]
+For $n=|V(G)|>0$ the output orders are $14n$ and $6n$, respectively. Both maps send the null graph to $K_2$.
+
+\lead{Corollary 2.} For each fixed integer $c\ge2$, deciding whether $\mw(G)\le c$, or whether $\lm(G)\le c$, is NP-complete. Neither problem has a $2^{o(n)}$-time algorithm under the Exponential Time Hypothesis (ETH).
+
+\lead{Theorem 3.} For every fixed integer $c\ge2$, it is NP-hard to distinguish
+\[
+                 \lm(G)\le c \qquad\text{from}\qquad \swid(G)\ge 2c .
+\]
+The gap proof uses quartets, not Theorem~1. We do not settle recognition at width one, exact multiplication of the parameter, or an arbitrarily large gap at a fixed baseline.
+
+\lead{Conventions.} For a cut $A\mid\bar A$ of $G$, write $\mu_G(A)$ for the maximum number of crossing edges in a matching such that no other \emph{crossing} edge joins selected endpoints. For the sim-value, no additional edge between selected endpoints is allowed, even within either shore. Mim-width $\mw$ and sim-width $\swid$ minimize the maximum corresponding cut value over ternary trees whose leaves are the vertices: each tree edge defines a cut. The linear version $\lm$ of mim-width restricts the tree to be a caterpillar.
+
+Equivalently, root a decomposition at a subdivided edge and test every descendant leaf set (clade), including the full set of value zero. Conversely suppress the root. We allow empty branches during construction: pruning them and suppressing unary vertices introduces no new proper clade. Linear width is obtained by testing all prefixes of a vertex order, since the non-leaf cuts are the spine cuts and, if there is an edge, some prefix has value at least one. The remaining leaf cuts cost at most one. Edgeless graphs, including the empty graph, have width zero.
+
+\newpage
+\head{2}{A clique of private shadows}
+For any graph $B$, let $\cl(B)$ consist of its original vertices and one new \emph{shadow} $x^*$ for each original $x$. The shadows form a clique. Among originals the only neighbor of $x^*$ is $x$. We call $xx^*$ a private edge and say its pair is intact when both ends lie on the same shore.
+
+\lead{Lemma 4 (upper bound).} For a cut $A$ of $\cl(B)$ let $S=A\cap V(B)$. If the cut splits at most one private pair, then $\mu_{\cl(B)}(A)\le\mu_B(S)+1$.
+
+\emph{Proof.} Any original edges in a crossing induced matching already give such a matching in $B$. At most one crossing shadow-clique edge can appear. A private edge and a crossing clique edge cannot coexist: the shadow of the private edge either coincides with a selected shadow or is adjacent across the cut to a selected shadow from the clique edge. Thus at most one non-original edge contributes.\qed
+
+\lead{Lemma 5 (spare originals).} Suppose the original cut has a crossing induced matching of size $k$ and each shore has at least $k+1$ originals. Then $\mu_{\cl(B)}(A)\ge k+1$.
+
+\emph{Proof.} If there is an intact pair on each shore, add the edge joining their shadows. Each added shadow has its sole original neighbor on its own shore. This remains valid even when that neighbor is a matching endpoint: a same-shore edge is harmless. Otherwise, one shore has no intact pair, so all its originals have their shadows opposite. Take the private edges of those originals. They form a crossing induced matching, since the selected originals are all on one shore and their private shadows are all on the other.\qed
+
+\head{3}{The ordinary operator}
+For $n>0$ let $B$ replace each $v\in V(G)$ by seven independent copies. Join two clouds completely precisely when the corresponding points are adjacent in $G$. Put $O(G)=\cl(B)$.
+
+\lead{Upper bound.} Start with an optimal rooted decomposition of $G$ of width $w$. Replace each leaf by a binary tree on its seven pairs, turning each pair into a cherry. At a cut respecting whole clouds of pairs, a matching among originals projects to a crossing induced matching of $G$. Indeed two copies of the same point on one shore have identical neighbors, so selecting both would give a crossing chord. Adjacency between different clouds is exact. Inside a single cloud, at a cut respecting pairs, all originals on the small side are copies of the same point. The original matching has size at most one, and zero if $G$ is edgeless. Thus each of these original cuts costs at most $w$. Lemma~4 gives at most $w+1$, and the remaining singleton cuts cost at most one.
+
+\lead{Projecting a decomposition.} Now take any rooted decomposition of $O(G)$. For a clade $A$ write $a_A(v)$ for the number of original copies of $v$ in $A$, ignoring their shadows, and set
+\[
+                         A'=\{v:a_A(v)\ge4\}.
+\]
+At a leaf $A'=\varnothing$, and at the root $A'=V(G)$. For children $D,E$ of $A$, their projections $D',E'$ are disjoint subsets of $A'$. They need not cover it. We specify how to fill this gap without losing control of the cut values.
+
+The count seven comes from two requirements. A strict majority starts at four, so a majority distributed across two children leaves at least two representatives somewhere. If neither child holds the majority, choose one with at least two representatives. It holds at most three and leaves at least four outside, so the singleton can use either orientation. No minimality of seven is needed.
+
+\newpage
+\lead{Grafting missing points.} Recursively build the trees on $D'$ and $E'$. Each point $v$ in $A'$ but not in $D'\cup E'$ has at most three copies in either child and at least four in their union. Assign it to a child holding at least two copies, preferring $D$ when both qualify. On each side, attach the assigned points one at a time: form a parent of the current tree and the new singleton. Join the two extended trees to obtain the tree on $A'$. Empty trees are allowed as above.
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+Point & $a$ & $b$ & $c$ & $d$ & $e$ & $f$\\ \hline
+$a_D$ & 4 & 3 & 2 & 1 & 2 & 0\\
+$a_E$ & 1 & 1 & 3 & 3 & 5 & 1\\
+Destination & $D'$ & $D$ & $D$ & $E$ & $E'$ & outside $A'$\\
+\end{tabular}
+\end{center}
+Here $b,c,d$ need attachment. For example, both $\{a,b\}$ and $\{a,b,c\}$ are paid for by the old cut $D$, as are the singleton cuts of $b$ and $c$.
+
+\lead{Lower bound.} Take any clade $S$ of the resulting tree with $\mu_G(S)=k\ge1$. We show that some old cut has value at least $k+1$. Choose $k$ crossing induced edges at $S$. It suffices to put their endpoints on the appropriate shores of an old cut with at least two original representatives per endpoint. Complete and empty cloud joins then lift the matching, and at least $2k\ge k+1$ originals on each shore allow Lemma~5.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item If $S=A'$, the old cut $A$ has at least four representatives on the required side for every point.
+\item If $S=D'\cup U$ with $U$ a subset of points assigned to $D$, use $D$. Each included point has at least two representatives there. Each excluded point lies outside $D'$, so has at least four outside $D$. The same applies with $E$ in place of $D$.
+\item If $S=\{v\}$ is a new singleton attached at $D$, then $k=1$. Take its matched neighbor $y$. Since $a_D(v)$ is two or three, $v$ has at least two copies on \emph{each} shore. Place $y$ on its majority shore and $v$ opposite it. The case at $E$ is identical.
+\end{itemize}
+These are all clades. If $G$ has an edge, the maximum projected value is positive and at least $\mw(G)$, proving the desired lower bound. If $G$ is nonempty and edgeless, its output has a private edge and thus width at least one. For the null graph $K_2$ has width one. This proves the ordinary identity.\qed
+
+\head{4}{The linear operator}
+For $n>0$ take $B$ to be the disjoint union of three copies of $G$, and let $L(G)=\cl(B)$. Unlike the ordinary construction, there are no joins between copies in $B$. Concatenate three optimal orders and follow each original immediately with its shadow. A prefix splits at most one private pair and at most one copy among the originals. Lemma~4 gives $\lm(L(G))\le\lm(G)+1$.
+
+For the reverse inequality take any order of $L(G)$. Mark the first and last \emph{originals} globally. Some copy contains neither. Restrict the order to its originals. If $\lm(G)>0$, this subsequence has a nonempty proper prefix with a crossing induced matching of size $k\ge\lm(G)$. End a global prefix immediately after the last original of that chosen prefix. The first marked original is inside, and the last is outside since some original in the chosen copy still follows. Neither is a matching endpoint. Apply Lemma~5. The edgeless and null cases are as in Section~3.\qed
+
+\newpage
+\lead{Proof of Corollary 2.} Apply the appropriate operator $c-2$ times to the threshold-two instances of \cite[Theorem~2]{dln}. The width increases by $c-2$, and the number of vertices grows by a constant factor for fixed $c$. The adjacency relation is polynomial-time constructible, so both hardness and the conditional ETH bound transfer. A proposed order or tree has polynomial size. At each cut, testing every choice of $c+1$ crossing edges for being an induced matching is polynomial for fixed $c$, proving membership in NP.\qed
+
+\head{5}{A fixed-baseline gap via quartets}
+An unrooted quartet $ab\mid de$ on four distinct points requires a tree edge separating $\{a,b\}$ from $\{d,e\}$. In a caterpillar this is equivalent to the two points of one pair preceding both points of the other in a spine order. We use the reduction from Betweenness to quartet consistency of Steel \cite{steel}, in the form of \cite[Theorem~4]{dln}: YES supplies a compatible caterpillar and NO excludes every compatible ternary tree. We need the caterpillar promise only on this reduction's YES instances, not on arbitrary consistent systems.
+
+\lead{Construction.} Let $P$ be the points and $Q$ the quartets. Set $m=4c-3$. Use $m$ independent terminals per point. For each quartet and each selection of a $c$-element subset of terminal indices at each of its four roles, add a new gadget. Within each demanded pair connect the $i$th selected terminals (in index order) by a path of length three, for $1\le i\le c$. Its two new internal vertices are called ports. Join every two ports of \emph{different} gadgets. There are no other edges. Thus the selected terminals and ports of one gadget induce exactly $2c$ disjoint paths. Each port has a unique terminal neighbor, its owner. The graph has
+\[
+                        m|P|+4c\binom{m}{c}^{4}|Q|
+\]
+vertices, linear in the quartet input size for fixed $c$, and can be constructed in polynomial time.
+
+\lead{YES.} In a satisfying spine order replace each point by its terminals consecutively, each terminal together with all its ports forming one block, ordered arbitrarily inside the block. Fix a prefix cut. Only one block can split. Every crossing edge incident to a terminal lies inside a split block, so any crossing induced matching uses at most one terminal.
+
+Suppose a crossing induced matching has at least three edges; otherwise it already has size at most $c$. Interchange shores if necessary so that all left endpoints are ports. There are at least two right ports. Any two right ports are in the same gadget: the left port at a third matching index is nonadjacent to both. Every left port is then in this gadget by its nonadjacency to a right port of another index. This includes the port matched to a terminal.
+
+All matching edges therefore belong to paths of one gadget. Two disjoint edges of a single path of length three would require both its terminal endpoints, which is impossible. The quartet order separates the two pairs of point blocks, so paths belonging to both pairs cannot cross the prefix. At most the $c$ paths of one pair contribute. A singleton cut has value at most one. This proves the linear upper bound.
+
+\newpage
+\lead{NO.} Root any decomposition of the output. Suppose no clade cut contains a matching of size $2c$ induced in the \emph{whole} graph. Project a clade $A$ to the points with at least $2c-1$ terminals in $A$, a strict majority. These projected clades can be retained in a single tree: recursively join the two disjoint projected children and attach each missing projected point singly above them. The root projects onto $P$. Here we need no bound on any newly created cuts.
+
+For a quartet, choose a minimal clade $A$ containing both majorities of at least one demanded pair. The root qualifies and a leaf cannot. Write $D,E$ for its children and $F$ for its exterior. If $F$ contains both majorities of a pair, this is the other pair, so the projected cut at $A$ displays the quartet. Otherwise none of the three arms $D,E,F$ contains both majorities of either pair.
+
+For one pair, call an arm rich if it has at least $c$ terminals of one endpoint inside and at least $c$ of the other outside. A non-rich arm must have fewer than $c$ copies of \emph{both} endpoints. Indeed if it has at least $c$ of the first, then it has fewer than $c$ of the second outside, so the second has a majority inside. The first then lacks a majority inside and has at least $2c-1$ outside. Interchanging the endpoints gives richness, a contradiction. Two non-rich arms would leave at least $m-2(c-1)=2c-1$ terminals of both endpoints in the third arm, also impossible.
+
+Each pair has at least two rich arms, hence they have an arm in common. Choose the $c$ terminals at each role according to this arm. Every private path of the corresponding gadget has endpoints on opposite shores. Choose any crossing edge from each. These $2c$ edges have no additional adjacency between their endpoints, \emph{including within a shore}, because that gadget induces disjoint paths. This contradicts the assumed bound, also when the arm is the exterior. Hence the projected tree displays every quartet, contradicting NO. This proves Theorem~3.\qed
+
+\head{6}{Context and verification}
+The earlier fixed gap in \cite{bbd} is $1211$ versus $1216$. Bonnet \cite[Theorem~1 and Corollary~2]{bon} gives arbitrary constant-factor hardness with an input threshold. The distinction in Theorem~3 is the prescribed baseline $c$. It applies to any width sandwiched between sim-width and linear mim-width, because the same graph is used for both promises. In particular, a fixed-$c$ algorithm deciding whether such a width is at most $c$ would distinguish the cases.
+
+\lead{Related constructions.} Our private paths and complete joins across gadgets follow the approach of \cite[\S3]{dln}; the separating step here combines majority projection and a common rich arm. A related three-copy linear argument in \cite[Theorem~22]{bbs} uses recursive substitution in a subdivided claw. We make no priority claim for the three-copy idea.
+
+\lead{Scope.} Lean 4 checks the numerical width identities, the output sizes, iteration, and both numerical gap implications for the stated graph and layout definitions. The bridge to the published tree conventions, the external hardness inputs and the computational complexity conclusions are paper arguments. The accompanying exact finite tests are not substitutes for these proofs. AI tools assisted substantially with mathematical exploration, drafting, formalization and checking. This is a preprint, not a claim of peer review or priority.
+
+\newpage
+\head{7}{Reproducible checks}
+\lead{Operators.} See \texttt{Guard.ordinary\_identity} and \texttt{Guard.linear\_identity}. The code treats a crossing matching as two maps on a common finite index set with the specified crossing incidences and nonincidences; these force both maps to be injective. For each candidate bound it quantifies over all finite index sets. The numerical minimum is defined by least feasible bound. The proof handles zero matching size separately when asking for spare originals.
+
+The independent program \texttt{operators.py} computes an input optimum by dynamic programming over all subsets, testing every binary split and every last vertex for the respective parameters. Its matching oracle uses a bipartite row characterization: $k$ vertices on the left can all be matched in an induced matching if and only if each selected row has a neighbor absent from the other $k-1$ selected rows. Those private choices are automatically distinct.
+
+For every labelled graph on at most five vertices it tests both expanded witnesses directly, plus a ten-vertex tree with unequal ordinary and linear widths. For the two-vertex inputs it also tests the binary optimum on the actual 28-vertex outputs. A cut can be quotiented by the simultaneous permutations of copies and shadows within each cloud. For each point only the counts in the four possible pair states matter. When a clade is split, every intact pair may go to either child or split in either orientation. Independent child witnesses can always be relabelled to occupy these particular copies. For the linear operator it exhausts reachable prefixes at the next lower threshold for input orders up to three, and on the 30-vertex output of $C_5$, using its copy and dihedral symmetries.
+
+\lead{Quartets.} The numeric bounds are \texttt{Amplify.Instance.yes\_bound} and \texttt{no\_bound}. The program \texttt{quartets.py} separately checks local port choices and projections. For a quartet system, a clade is described by the count of each terminal type. Reject a vector splitting both pairs of some quartet richly. Test whether a full vector can be split recursively to singletons using allowed vectors, also testing the prefix restriction. The program compares these outcomes with direct tree and order enumeration for all $32\,768$ quartet systems on five points at $c=2$, all four-point systems at $c=2,3$, and a test set on six points where tree and order feasibility differ. This is a check of the terminal projection, not a full-graph width computation.
+
+\head{}{References}
+\vspace{-4pt}
+\begingroup\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{dln} M. Dupré la Tour, M. Lafond and N. Ndiaye. On the hardness of recognizing graphs of small mim-width and its variants. \emph{ICALP}, 2026, article 83. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.83}{doi:10.4230/LIPIcs.ICALP.2026.83}.
+\bibitem{steel} M. Steel. The complexity of reconstructing trees from qualitative characters and subtrees. \emph{J. Classification} 9 (1992), 91--116. \href{https://doi.org/10.1007/BF02618470}{doi:10.1007/BF02618470}.
+\bibitem{bbd} B. Bergougnoux, É. Bonnet and J. Duron. Mim-width is paraNP-complete. \emph{ICALP}, 2025, article 25. \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.25}{doi:10.4230/LIPIcs.ICALP.2025.25}.
+\bibitem{bon} É. Bonnet. Constant-factor hardness of treewidth and related parameters. \href{https://arxiv.org/abs/2612.04558}{arXiv:2612.04558}, 2026.
+\bibitem{bbs} F. Bonomo-Braberman, E. Brandwein and I. Sau. Computing parameters that generalize interval graphs using restricted modular partitions. \href{https://arxiv.org/abs/2512.22975}{arXiv:2512.22975}, 2025.
+\end{thebibliography}
+\endgroup
+\end{document}

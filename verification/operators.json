@@ -1,0 +1,19 @@
+{
+  "input_widths": {
+    "0,0": 6,
+    "1,1": 1082,
+    "2,2": 12
+  },
+  "verified": {
+    "binary_cuts": 150523,
+    "clone_feasible_clades": 856,
+    "clone_orbits": 57600,
+    "cycle30_reachable_orbits": 28,
+    "cycle30_tested_orbits": 137,
+    "graph_pairs": 1100,
+    "line_dp_rejections": 12,
+    "line_dp_visited": 22334,
+    "linear_cuts": 32522,
+    "tree_with_different_widths": 1
+  }
+}

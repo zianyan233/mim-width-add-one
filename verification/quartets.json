@@ -1,0 +1,66 @@
+{
+  "ports": [
+    {
+      "all_choices_checked": 10000,
+      "c": 2,
+      "placements": 4096
+    },
+    {
+      "all_choices_checked": 0,
+      "c": 3,
+      "placements": 262144
+    }
+  ],
+  "prefix": [
+    {
+      "c": 2,
+      "cases": 32,
+      "cuts": 1984,
+      "maximum": 2
+    },
+    {
+      "c": 3,
+      "cases": 32,
+      "cuts": 3264,
+      "maximum": 3
+    }
+  ],
+  "projection": [
+    {
+      "c": 2,
+      "compatible": 4,
+      "n": 4,
+      "ordered": 4,
+      "splits": 33801,
+      "states": 1296,
+      "systems": 8
+    },
+    {
+      "c": 3,
+      "compatible": 4,
+      "n": 4,
+      "ordered": 4,
+      "splits": 1367140,
+      "states": 10000,
+      "systems": 8
+    },
+    {
+      "c": 2,
+      "compatible": 326,
+      "n": 5,
+      "ordered": 326,
+      "splits": 1110444,
+      "states": 7776,
+      "systems": 32768
+    },
+    {
+      "c": 2,
+      "compatible": 1726,
+      "n": 6,
+      "ordered": 1486,
+      "splits": 19563305,
+      "states": 46656,
+      "systems": 4877
+    }
+  ]
+}
